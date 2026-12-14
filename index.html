@@ -1,0 +1,1703 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Serenity • Multi-Platform Command Center | One-Click Publishing & Auto-Inquiry Alerts</title>
+<meta name="description" content="Complete multi-platform content distribution system. Post to YouTube, LinkedIn, Facebook, Instagram, Twitter, WhatsApp Business with one click. Auto inquiry alerts via WhatsApp.">
+<meta name="theme-color" content="#d4af37">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Georgia',serif;background:#0a0a0a;color:#fff;overflow-x:hidden;line-height:1.6}
+
+.hero{position:relative;min-height:70vh;background:linear-gradient(180deg,#1a2a4a 0%,#4a6fa5 30%,#c9a961 70%,#d4af37 100%);overflow:hidden;display:flex;align-items:center;justify-content:center;flex-direction:column;padding:50px 20px}
+.clouds{position:absolute;top:0;left:0;width:100%;height:100%;background-image:radial-gradient(ellipse 200px 80px at 20% 30%,rgba(255,255,255,0.3),transparent),radial-gradient(ellipse 300px 100px at 60% 20%,rgba(255,255,255,0.25),transparent);animation:cloudMove 60s linear infinite}
+@keyframes cloudMove{from{transform:translateX(0)}to{transform:translateX(-200px)}}
+.sun{position:absolute;top:10%;left:50%;transform:translateX(-50%);width:140px;height:140px;background:radial-gradient(circle,#fff8dc 0%,#ffd700 40%,#d4af37 70%,transparent 100%);border-radius:50%;box-shadow:0 0 100px rgba(255,215,0,0.6);animation:sunGlow 4s ease-in-out infinite}
+@keyframes sunGlow{0%,100%{box-shadow:0 0 100px rgba(255,215,0,0.6)}50%{box-shadow:0 0 150px rgba(255,215,0,0.8)}}
+.hero-content{position:relative;z-index:10;text-align:center;animation:heroFade 2s ease-out}
+@keyframes heroFade{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+.hero-brand{font-size:12px;letter-spacing:10px;color:#d4af37;text-transform:uppercase;margin-bottom:20px}
+.hero-title{font-size:clamp(32px,5vw,70px);font-weight:200;letter-spacing:3px;line-height:1.1;margin-bottom:20px;background:linear-gradient(180deg,#fff 0%,#f4e5b0 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero-subtitle{font-size:clamp(13px,1.8vw,17px);font-style:italic;letter-spacing:2px;opacity:0.95;max-width:800px;margin:0 auto 30px;line-height:1.7}
+.hero-badges{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.hero-badge{padding:8px 16px;background:rgba(0,0,0,0.3);border:1px solid rgba(212,175,55,0.5);border-radius:25px;font-size:10px;letter-spacing:2px;color:#f4e5b0;backdrop-filter:blur(10px)}
+
+.main-nav{position:sticky;top:0;z-index:100;background:rgba(10,10,10,0.95);backdrop-filter:blur(20px);padding:12px 30px;border-bottom:1px solid rgba(212,175,55,0.2);overflow-x:auto}
+.nav-tabs{display:flex;gap:6px;min-width:max-content}
+.nav-tab{padding:9px 15px;background:transparent;color:#f4e5b0;border-radius:25px;cursor:pointer;transition:all 0.3s;font-size:0.78rem;font-weight:500;border:1px solid rgba(212,175,55,0.2);white-space:nowrap;font-family:inherit}
+.nav-tab:hover{background:rgba(212,175,55,0.1);border-color:#d4af37}
+.nav-tab.active{background:#d4af37;color:#0a0a0a;font-weight:600}
+
+.section{padding:80px 30px;position:relative}
+.section-header{text-align:center;margin-bottom:50px}
+.section-label{font-size:11px;letter-spacing:8px;color:#d4af37;text-transform:uppercase;margin-bottom:12px}
+.section-title{font-size:clamp(26px,3.5vw,44px);font-weight:200;letter-spacing:2px;background:linear-gradient(180deg,#fff 0%,#d4af37 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:15px}
+.section-subtitle{font-size:14px;font-style:italic;opacity:0.7;max-width:700px;margin:0 auto;line-height:1.7}
+
+.tab-content{display:none;animation:fadeIn 0.5s}
+.tab-content.active{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+
+/* Platform Hub */
+.platform-hub{max-width:1400px;margin:0 auto}
+.platform-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
+.platform-card{background:rgba(255,255,255,0.02);border:1px solid rgba(212,175,55,0.2);border-radius:15px;padding:22px;transition:all 0.4s;position:relative;overflow:hidden}
+.platform-card:hover{border-color:#d4af37;transform:translateY(-5px);box-shadow:0 15px 40px rgba(212,175,55,0.15)}
+.platform-card.connected{border-color:#28a745;background:rgba(40,167,69,0.03)}
+.platform-card.connected::after{content:'✓ CONNECTED';position:absolute;top:15px;right:15px;padding:3px 10px;background:#28a745;color:#fff;font-size:8px;letter-spacing:2px;border-radius:10px;font-weight:700}
+.platform-header{display:flex;align-items:center;gap:12px;margin-bottom:15px}
+.platform-icon{font-size:36px;width:50px;height:50px;display:flex;align-items:center;justify-content:center;border-radius:12px;background:rgba(212,175,55,0.1)}
+.platform-info{flex:1}
+.platform-name{font-size:16px;font-weight:300;color:#d4af37;letter-spacing:1px}
+.platform-type{font-size:9px;letter-spacing:2px;text-transform:uppercase;opacity:0.6;margin-top:2px}
+.platform-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:15px;padding:12px;background:rgba(0,0,0,0.3);border-radius:8px}
+.platform-stat{text-align:center}
+.platform-stat-value{font-size:14px;font-weight:300;color:#d4af37}
+.platform-stat-label{font-size:8px;letter-spacing:1px;text-transform:uppercase;opacity:0.6;margin-top:2px}
+.platform-actions{display:flex;gap:6px;flex-wrap:wrap}
+.platform-btn{flex:1;padding:8px;background:transparent;border:1px solid rgba(212,175,55,0.3);color:#d4af37;font-size:9px;letter-spacing:1px;text-transform:uppercase;border-radius:8px;cursor:pointer;transition:all 0.3s;font-family:inherit;font-weight:600}
+.platform-btn:hover{background:#d4af37;color:#0a0a0a}
+.platform-btn.connect{background:#28a745;color:#fff;border-color:#28a745}
+.platform-btn.connect:hover{background:#218838}
+.platform-btn.disconnect{background:#dc3545;color:#fff;border-color:#dc3545}
+.platform-btn.disconnect:hover{background:#c82333}
+
+/* Content Studio */
+.studio-container{max-width:1200px;margin:0 auto}
+.studio-grid{display:grid;grid-template-columns:1fr 1fr;gap:25px}
+@media(max-width:900px){.studio-grid{grid-template-columns:1fr}}
+.studio-panel{background:rgba(255,255,255,0.02);border:1px solid rgba(212,175,55,0.2);border-radius:15px;padding:25px}
+.studio-panel h3{color:#d4af37;font-size:16px;font-weight:300;letter-spacing:2px;margin-bottom:18px;text-transform:uppercase;display:flex;align-items:center;gap:10px}
+.studio-panel h3::before{content:'';width:20px;height:1px;background:#d4af37}
+.studio-input{width:100%;padding:12px 15px;background:rgba(0,0,0,0.4);border:1px solid rgba(212,175,55,0.2);border-radius:8px;color:#fff;font-size:13px;font-family:inherit;margin-bottom:12px;transition:all 0.3s}
+.studio-input:focus{outline:none;border-color:#d4af37;background:rgba(0,0,0,0.6)}
+.studio-input::placeholder{color:rgba(255,255,255,0.3)}
+.studio-textarea{min-height:150px;resize:vertical}
+.studio-select{width:100%;padding:12px 15px;background:rgba(0,0,0,0.4);border:1px solid rgba(212,175,55,0.2);border-radius:8px;color:#fff;font-size:13px;font-family:inherit;margin-bottom:12px;cursor:pointer}
+.studio-select option{background:#1a1a1a}
+.studio-label{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#d4af37;margin-bottom:6px;display:block;font-weight:600}
+
+/* Platform Selector */
+.platform-selector{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;margin-bottom:15px}
+.platform-check{display:flex;align-items:center;gap:8px;padding:10px;background:rgba(0,0,0,0.3);border:1px solid rgba(212,175,55,0.15);border-radius:8px;cursor:pointer;transition:all 0.3s;font-size:11px}
+.platform-check:hover{border-color:#d4af37;background:rgba(212,175,55,0.05)}
+.platform-check.selected{border-color:#28a745;background:rgba(40,167,69,0.1)}
+.platform-check input{accent-color:#28a745}
+.platform-check-label{flex:1;letter-spacing:1px}
+.platform-check-icon{font-size:18px}
+
+/* Preview */
+.preview-box{background:rgba(0,0,0,0.4);border:1px solid rgba(212,175,55,0.2);border-radius:10px;padding:18px;min-height:300px;margin-top:15px}
+.preview-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;padding-bottom:10px;border-bottom:1px solid rgba(212,175,55,0.15)}
+.preview-platform{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#d4af37}
+.preview-char{font-size:10px;opacity:0.7}
+.preview-content{font-size:13px;line-height:1.7;color:#f4e5b0;white-space:pre-wrap}
+
+/* Publish Button */
+.publish-bar{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap}
+.publish-btn{flex:1;padding:14px;background:linear-gradient(135deg,#d4af37,#b8941f);color:#0a0a0a;border:none;border-radius:8px;font-size:12px;letter-spacing:3px;text-transform:uppercase;font-weight:700;cursor:pointer;transition:all 0.3s;font-family:inherit}
+.publish-btn:hover{background:linear-gradient(135deg,#f4e5b0,#d4af37);transform:translateY(-2px);box-shadow:0 10px 30px rgba(212,175,55,0.3)}
+.publish-btn.schedule{background:transparent;border:1px solid rgba(212,175,55,0.4);color:#d4af37}
+.publish-btn.schedule:hover{background:rgba(212,175,55,0.1)}
+
+/* Inquiry Command Center */
+.command-container{max-width:1400px;margin:0 auto}
+.command-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-bottom:25px}
+.command-stat{background:rgba(212,175,55,0.05);border:1px solid rgba(212,175,55,0.2);border-radius:10px;padding:18px;text-align:center;position:relative;overflow:hidden}
+.command-stat::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,#25D366,#4facfe)}
+.command-stat-value{font-size:28px;font-weight:200;color:#d4af37;letter-spacing:2px;margin-bottom:4px}
+.command-stat-label{font-size:9px;letter-spacing:2px;text-transform:uppercase;opacity:0.7}
+.command-stat-change{font-size:10px;color:#28a745;margin-top:4px;letter-spacing:1px}
+
+.inquiry-list{display:flex;flex-direction:column;gap:12px}
+.inquiry-item{background:rgba(255,255,255,0.02);border:1px solid rgba(212,175,55,0.2);border-radius:12px;padding:18px;transition:all 0.3s;position:relative;overflow:hidden}
+.inquiry-item:hover{border-color:#d4af37;transform:translateX(5px)}
+.inquiry-item.new{border-left:4px solid #28a745}
+.inquiry-item.new::after{content:'NEW';position:absolute;top:12px;right:12px;padding:2px 8px;background:#28a745;color:#fff;font-size:8px;letter-spacing:2px;border-radius:8px;font-weight:700}
+.inquiry-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px;flex-wrap:wrap;gap:10px}
+.inquiry-source{display:flex;align-items:center;gap:10px}
+.inquiry-source-icon{font-size:24px;width:40px;height:40px;display:flex;align-items:center;justify-content:center;background:rgba(212,175,55,0.1);border-radius:10px}
+.inquiry-source-info h4{font-size:14px;color:#d4af37;font-weight:300;letter-spacing:1px}
+.inquiry-source-info p{font-size:10px;opacity:0.7;letter-spacing:1px}
+.inquiry-time{font-size:10px;opacity:0.6;letter-spacing:1px}
+.inquiry-body{font-size:13px;line-height:1.6;opacity:0.9;margin-bottom:12px;font-style:italic;padding:12px;background:rgba(0,0,0,0.3);border-radius:8px;border-left:2px solid #d4af37}
+.inquiry-meta{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.inquiry-tag{padding:3px 10px;background:rgba(212,175,55,0.1);border:1px solid rgba(212,175,55,0.2);border-radius:12px;font-size:9px;letter-spacing:1px;color:#f4e5b0}
+.inquiry-actions{display:flex;gap:8px;flex-wrap:wrap}
+.inquiry-btn{padding:7px 14px;background:transparent;border:1px solid rgba(212,175,55,0.3);color:#d4af37;font-size:9px;letter-spacing:2px;text-transform:uppercase;border-radius:15px;cursor:pointer;transition:all 0.3s;font-family:inherit;font-weight:600}
+.inquiry-btn:hover{background:#d4af37;color:#0a0a0a}
+.inquiry-btn.whatsapp{background:#25D366;color:#fff;border-color:#25D366}
+.inquiry-btn.linkedin{background:#0077b5;color:#fff;border-color:#0077b5}
+.inquiry-btn.primary{background:#d4af37;color:#0a0a0a}
+
+/* Alert Settings */
+.alert-panel{background:rgba(212,175,55,0.03);border:1px solid rgba(212,175,55,0.2);border-radius:12px;padding:22px;margin-bottom:25px}
+.alert-panel h3{color:#d4af37;font-size:15px;font-weight:300;letter-spacing:2px;margin-bottom:15px;text-transform:uppercase}
+.alert-row{display:flex;align-items:center;justify-content:space-between;padding:12px;background:rgba(0,0,0,0.3);border-radius:8px;margin-bottom:8px;flex-wrap:wrap;gap:10px}
+.alert-info{flex:1;min-width:200px}
+.alert-title{font-size:13px;color:#f4e5b0;margin-bottom:3px}
+.alert-desc{font-size:10px;opacity:0.7}
+.toggle-switch{position:relative;width:50px;height:26px;background:rgba(255,255,255,0.1);border-radius:13px;cursor:pointer;transition:all 0.3s}
+.toggle-switch.active{background:#28a745}
+.toggle-switch::after{content:'';position:absolute;top:3px;left:3px;width:20px;height:20px;background:#fff;border-radius:50%;transition:all 0.3s}
+.toggle-switch.active::after{left:27px}
+
+/* Templates */
+.template-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px;max-width:1400px;margin:0 auto}
+.template-card{background:rgba(255,255,255,0.02);border:1px solid rgba(212,175,55,0.2);border-radius:12px;padding:22px;transition:all 0.3s;cursor:pointer}
+.template-card:hover{border-color:#d4af37;transform:translateY(-5px);box-shadow:0 10px 30px rgba(212,175,55,0.1)}
+.template-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.template-name{font-size:15px;color:#d4af37;font-weight:300;letter-spacing:1px}
+.template-badge{padding:3px 10px;background:rgba(212,175,55,0.15);color:#f4e5b0;font-size:8px;letter-spacing:2px;text-transform:uppercase;border-radius:10px}
+.template-preview{font-size:12px;line-height:1.6;opacity:0.8;font-style:italic;padding:12px;background:rgba(0,0,0,0.3);border-radius:8px;margin-bottom:12px;max-height:100px;overflow:hidden;position:relative}
+.template-preview::after{content:'';position:absolute;bottom:0;left:0;right:0;height:30px;background:linear-gradient(transparent,rgba(0,0,0,0.8))}
+.template-tags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.template-tag{padding:2px 8px;background:rgba(212,175,55,0.1);border:1px solid rgba(212,175,55,0.2);border-radius:10px;font-size:9px;letter-spacing:1px;color:#f4e5b0}
+.template-actions{display:flex;gap:6px}
+
+/* Analytics */
+.analytics-container{max-width:1400px;margin:0 auto}
+.analytics-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:15px;margin-bottom:25px}
+.analytics-card{background:rgba(255,255,255,0.02);border:1px solid rgba(212,175,55,0.2);border-radius:12px;padding:22px}
+.analytics-title{font-size:10px;letter-spacing:2px;text-transform:uppercase;opacity:0.7;margin-bottom:8px}
+.analytics-value{font-size:28px;font-weight:200;color:#d4af37;letter-spacing:1px;margin-bottom:5px}
+.analytics-trend{font-size:11px;color:#28a745}
+.analytics-chart{height:60px;margin-top:12px;display:flex;align-items:flex-end;gap:3px}
+.chart-bar{flex:1;background:linear-gradient(180deg,#d4af37,transparent);border-radius:3px 3px 0 0;transition:all 0.3s}
+.chart-bar:hover{background:linear-gradient(180deg,#f4e5b0,#d4af37)}
+
+/* Scheduler */
+.scheduler-container{max-width:1200px;margin:0 auto}
+.calendar-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin-bottom:25px}
+.calendar-day{background:rgba(255,255,255,0.02);border:1px solid rgba(212,175,55,0.15);border-radius:8px;padding:12px;min-height:100px;transition:all 0.3s;cursor:pointer}
+.calendar-day:hover{border-color:#d4af37;background:rgba(212,175,55,0.03)}
+.calendar-day.today{border-color:#28a745;background:rgba(40,167,69,0.05)}
+.calendar-day.has-post{border-color:#d4af37}
+.calendar-date{font-size:11px;color:#d4af37;font-weight:600;letter-spacing:1px;margin-bottom:6px}
+.calendar-header{font-size:9px;letter-spacing:2px;text-transform:uppercase;color:#d4af37;text-align:center;padding:8px;font-weight:600}
+.calendar-post{font-size:9px;padding:4px 6px;background:rgba(212,175,55,0.15);border-radius:4px;margin-bottom:3px;color:#f4e5b0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:768px){.calendar-grid{grid-template-columns:repeat(2,1fr)}.calendar-header{display:none}}
+
+/* Action Buttons */
+.action-btn{padding:9px 16px;background:transparent;border:1px solid rgba(212,175,55,0.4);color:#d4af37;font-size:10px;letter-spacing:2px;text-transform:uppercase;border-radius:20px;cursor:pointer;transition:all 0.3s;font-family:inherit;font-weight:600}
+.action-btn:hover{background:#d4af37;color:#0a0a0a}
+.action-btn.primary{background:#d4af37;color:#0a0a0a}
+.action-btn.primary:hover{background:#f4e5b0}
+.action-btn.danger{border-color:rgba(220,53,69,0.4);color:#ff6b6b}
+.action-btn.danger:hover{background:#dc3545;color:#fff}
+.action-btn.success{border-color:rgba(40,167,69,0.4);color:#28a745}
+.action-btn.success:hover{background:#28a745;color:#fff}
+
+/* Toast */
+.toast-container{position:fixed;top:20px;right:20px;z-index:9999;display:flex;flex-direction:column;gap:8px}
+.toast{background:#1a1a1a;padding:14px 18px;border-radius:10px;border-left:4px solid #d4af37;box-shadow:0 10px 40px rgba(0,0,0,0.5);min-width:280px;max-width:380px;animation:slideIn 0.4s ease-out;display:flex;align-items:center;gap:10px;color:#fff}
+.toast.success{border-left-color:#28a745}
+.toast.info{border-left-color:#4facfe}
+.toast.warning{border-left-color:#ffc107}
+.toast.error{border-left-color:#dc3545}
+.toast-icon{font-size:22px}
+.toast-content{flex:1}
+.toast-title{color:#d4af37;font-weight:600;font-size:13px;margin-bottom:2px;letter-spacing:1px}
+.toast-message{color:#f4e5b0;font-size:11px;opacity:0.9}
+.toast-close{background:none;border:none;color:#fff;cursor:pointer;font-size:16px;opacity:0.6}
+@keyframes slideIn{from{transform:translateX(400px);opacity:0}to{transform:translateX(0);opacity:1}}
+
+/* Live Indicator */
+.live-dot{display:inline-block;width:8px;height:8px;background:#28a745;border-radius:50%;margin-right:6px;animation:livePulse 2s infinite}
+@keyframes livePulse{0%,100%{opacity:1;box-shadow:0 0 0 0 rgba(40,167,69,0.7)}50%{opacity:0.6;box-shadow:0 0 0 8px rgba(40,167,69,0)}}
+
+footer{padding:50px 30px 30px;background:#000;text-align:center;border-top:1px solid rgba(212,175,55,0.2)}
+.footer-brand{font-size:13px;letter-spacing:8px;color:#d4af37;text-transform:uppercase;margin-bottom:12px}
+.footer-tagline{font-size:13px;font-style:italic;opacity:0.6;margin-bottom:25px;letter-spacing:1px}
+.footer-social{display:flex;justify-content:center;gap:12px;margin-bottom:25px}
+.social-btn{width:42px;height:42px;border-radius:50%;border:1px solid rgba(212,175,55,0.3);display:flex;align-items:center;justify-content:center;font-size:16px;text-decoration:none;transition:all 0.3s;color:#d4af37}
+.social-btn:hover{background:#d4af37;color:#0a0a0a;transform:translateY(-3px)}
+.footer-copy{font-size:10px;letter-spacing:2px;opacity:0.4;text-transform:uppercase}
+
+.reveal{opacity:0;transform:translateY(30px);transition:opacity 0.8s ease,transform 0.8s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+
+@media(max-width:768px){
+  .section{padding:50px 18px}
+  .main-nav{padding:10px 15px}
+  .platform-grid,.template-grid,.analytics-grid{grid-template-columns:1fr}
+  .studio-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<div class="toast-container" id="toastContainer"></div>
+
+<section class="hero">
+  <div class="clouds"></div>
+  <div class="sun"></div>
+  <div class="hero-content">
+    <div class="hero-brand">Serenity • Multi-Platform Command Center</div>
+    <h1 class="hero-title">One Click.<br>Every Platform.<br>Every Inquiry.</h1>
+    <p class="hero-subtitle">Post to YouTube, LinkedIn, Facebook, Instagram, Twitter, WhatsApp Business — all from one place. Auto inquiry alerts via WhatsApp. Schedule. Analyze. Convert.</p>
+    <div class="hero-badges">
+      <div class="hero-badge"><span class="live-dot"></span>LIVE SYNC</div>
+      <div class="hero-badge">🚀 ONE-CLICK PUBLISH</div>
+      <div class="hero-badge">📱 AUTO INQUIRY ALERTS</div>
+      <div class="hero-badge">📊 REAL-TIME ANALYTICS</div>
+    </div>
+  </div>
+</section>
+
+<nav class="main-nav">
+  <div class="nav-tabs">
+    <button class="nav-tab active" data-tab="platforms">🔗 Platform Hub</button>
+    <button class="nav-tab" data-tab="studio">🎨 Content Studio</button>
+    <button class="nav-tab" data-tab="publish">🚀 One-Click Publish</button>
+    <button class="nav-tab" data-tab="inquiries">📨 Inquiry Command</button>
+    <button class="nav-tab" data-tab="alerts">🔔 Auto-Alerts</button>
+    <button class="nav-tab" data-tab="templates">📋 Templates</button>
+    <button class="nav-tab" data-tab="scheduler">📅 Scheduler</button>
+    <button class="nav-tab" data-tab="analytics">📊 Analytics</button>
+  </div>
+</nav>
+
+<!-- PLATFORM HUB -->
+<div id="tab-platforms" class="tab-content active">
+  <section class="section">
+    <div class="section-header reveal">
+      <div class="section-label">Connect Once • Post Everywhere</div>
+      <h2 class="section-title">Platform Hub</h2>
+      <p class="section-subtitle">Connect all your social platforms in one place. One account to rule them all.</p>
+    </div>
+
+    <div class="platform-hub">
+      <div class="platform-grid" id="platformGrid">
+        <!-- YouTube -->
+        <div class="platform-card reveal" data-platform="youtube">
+          <div class="platform-header">
+            <div class="platform-icon">📺</div>
+            <div class="platform-info">
+              <div class="platform-name">YouTube</div>
+              <div class="platform-type">Video • Shorts • Live</div>
+            </div>
+          </div>
+          <div class="platform-stats">
+            <div class="platform-stat"><div class="platform-stat-value">0</div><div class="platform-stat-label">Subscribers</div></div>
+            <div class="platform-stat"><div class="platform-stat-value">0</div><div class="platform-stat-label">Videos</div></div>
+            <div class="platform-stat"><div class="platform-stat-value">0</div><div class="platform-stat-label">Views</div></div>
+          </div>
+          <div class="platform-actions">
+            <button class="platform-btn connect" onclick="connectPlatform('youtube')">🔗 Connect</button>
+            <button class="platform-btn" onclick="manageChannels('youtube')">📺 Channels</button>
+          </div>
+        </div>
+
+        <!-- LinkedIn -->
+        <div class="platform-card reveal" data-platform="linkedin">
+          <div class="platform-header">
+            <div class="platform-icon">💼</div>
+            <div class="platform-info">
+              <div class="platform-name">LinkedIn</div>
+              <div class="platform-type">Professional • B2B</div>
+            </div>
+          </div>
+          <div class="platform-stats">
+            <div class="platform-stat"><div class="platform-stat-value">0</div><div class="platform-stat-label">Connections</div></div>
+            <div class="platform-stat"><div class="platform-stat-value">0</div><div class="platform-stat-label">Posts</div></div>
+            <div class="platform-stat"><div class="platform-stat-value">0</div><div class="platform-stat-label">Inquiries</div></div>
+          </div>
+          <div class="platform-actions">
+            <button class="platform-btn connect" onclick="connectPlatform('linkedin')">🔗 Connect</button>
+            <button class="platform-btn" onclick="manageChannels('linkedin')">👥 Groups</button>
+          </div>
+        </div>
+
+        <!-- Facebook -->
+        <div class="platform-card reveal" data-platform="facebook">
+          <div class="platform-header">
+            <div class="platform-icon">📘</div>
+            <div class="platform-info">
+              <div class="platform-name">Facebook</div>
+              <div class="platform-type">Page • Groups • Ads</div>
+            </div>
+          </div>
+          <div class="platform-stats">
+            <div class="platform-stat"><div class="platform-stat-value">0</div><div class="platform-stat-label">Followers</div></div>
+            <div class="platform-stat"><div class="platform-stat-value">0</div><div class="platform-stat-label">Pages</div></div>
+            <div class="platform-stat"><div class="platform-stat-value">0</div><div class="platform-stat-label">Groups</div></div>
+          </div>
+          <div class="platform-actions">
+            <button class="platform-btn connect" onclick="connectPlatform('facebook')">🔗 Connect</button>
+            <button class="platform-btn" onclick="manageChannels('facebook')">📢 Pages</button>
+          </div>
+        </div>
+
+        <!-- Instagram -->
+        <div class="platform-card reveal" data-platform="instagram">
+          <div class="platform-header">
+            <div class="platform-icon">📷</div>
+            <div class="platform-info">
+              <div class="platform-name">Instagram</div>
+              <div class="platform-type">Posts • Reels • Stories</div>
+            </div>
+          </div>
+          <div class="platform-stats">
+            <div class="platform-stat"><div class="platform-stat-value">0</div><div class="platform-stat-label">Followers</div></div>
+            <div class="platform-stat"><div class="platform-stat-value">0</div><div class="platform-stat-label">Posts</div></div>
+            <div class="platform-stat"><div class="platform-stat-value">0</div><div class="platform-stat-label">Reels</div></div>
+          </div>
+          <div class="platform-actions">
+            <button class="platform-btn connect" onclick="connectPlatform('instagram')">🔗 Connect</button>
+            <button class="platform-btn" onclick="manageChannels('instagram')">🎨 Accounts</button>
+          </div>
+        </div>
+
+        <!-- Twitter/X -->
+        <div class="platform-card reveal" data-platform="twitter">
+          <div class="platform-header">
+            <div class="platform-icon">🐦</div>
+            <div class="platform-info">
+              <div class="platform-name">Twitter / X</div>
+              <div class="platform-type">Tweets • Threads • Spaces</div>
+            </div>
+          </div>
+          <div class="platform-stats">
+            <div class="platform-stat"><div class="platform-stat-value">0</div><div class="platform-stat-label">Followers</div></div>
+            <div class="platform-stat"><div class="platform-stat-value">0</div><div class="platform-stat-label">Tweets</div></div>
+            <div class="platform-stat"><div class="platform-stat-value">0</div><div class="platform-stat-label">Impressions</div></div>
+          </div>
+          <div class="platform-actions">
+            <button class="platform-btn connect" onclick="connectPlatform('twitter')">🔗 Connect</button>
+            <button class="platform-btn" onclick="manageChannels('twitter')">👤 Accounts</button>
+          </div>
+        </div>
+
+        <!-- WhatsApp Business -->
+        <div class="platform-card reveal" data-platform="whatsapp">
+          <div class="platform-header">
+            <div class="platform-icon">💬</div>
+            <div class="platform-info">
+              <div class="platform-name">WhatsApp Business</div>
+              <div class="platform-type">Broadcast • Catalog • Alerts</div>
+            </div>
+          </div>
+          <div class="platform-stats">
+            <div class="platform-stat"><div class="platform-stat-value">0</div><div class="platform-stat-label">Contacts</div></div>
+            <div class="platform-stat"><div class="platform-stat-value">0</div><div class="platform-stat-label">Broadcasts</div></div>
+            <div class="platform-stat"><div class="platform-stat-value">0</div><div class="platform-stat-label">Responses</div></div>
+          </div>
+          <div class="platform-actions">
+            <button class="platform-btn connect" onclick="connectPlatform('whatsapp')">🔗 Connect</button>
+            <button class="platform-btn" onclick="manageChannels('whatsapp')">📱 Numbers</button>
+          </div>
+        </div>
+
+        <!-- Telegram -->
+        <div class="platform-card reveal" data-platform="telegram">
+          <div class="platform-header">
+            <div class="platform-icon">✈️</div>
+            <div class="platform-info">
+              <div class="platform-name">Telegram</div>
+              <div class="platform-type">Channel • Group • Bot</div>
+            </div>
+          </div>
+          <div class="platform-stats">
+            <div class="platform-stat"><div class="platform-stat-value">0</div><div class="platform-stat-label">Members</div></div>
+            <div class="platform-stat"><div class="platform-stat-value">0</div><div class="platform-stat-label">Channels</div></div>
+            <div class="platform-stat"><div class="platform-stat-value">0</div><div class="platform-stat-label">Posts</div></div>
+          </div>
+          <div class="platform-actions">
+            <button class="platform-btn connect" onclick="connectPlatform('telegram')">🔗 Connect</button>
+            <button class="platform-btn" onclick="manageChannels('telegram')">📢 Channels</button>
+          </div>
+        </div>
+
+        <!-- Pinterest -->
+        <div class="platform-card reveal" data-platform="pinterest">
+          <div class="platform-header">
+            <div class="platform-icon">📌</div>
+            <div class="platform-info">
+              <div class="platform-name">Pinterest</div>
+              <div class="platform-type">Pins • Boards • Ideas</div>
+            </div>
+          </div>
+          <div class="platform-stats">
+            <div class="platform-stat"><div class="platform-stat-value">0</div><div class="platform-stat-label">Followers</div></div>
+            <div class="platform-stat"><div class="platform-stat-value">0</div><div class="platform-stat-label">Pins</div></div>
+            <div class="platform-stat"><div class="platform-stat-value">0</div><div class="platform-stat-label">Boards</div></div>
+          </div>
+          <div class="platform-actions">
+            <button class="platform-btn connect" onclick="connectPlatform('pinterest')">🔗 Connect</button>
+            <button class="platform-btn" onclick="manageChannels('pinterest')">📋 Boards</button>
+          </div>
+        </div>
+
+        <!-- Google Business -->
+        <div class="platform-card reveal" data-platform="google">
+          <div class="platform-header">
+            <div class="platform-icon">🔍</div>
+            <div class="platform-info">
+              <div class="platform-name">Google Business</div>
+              <div class="platform-type">Posts • Reviews • Maps</div>
+            </div>
+          </div>
+          <div class="platform-stats">
+            <div class="platform-stat"><div class="platform-stat-value">0</div><div class="platform-stat-label">Views</div></div>
+            <div class="platform-stat"><div class="platform-stat-value">0</div><div class="platform-stat-label">Reviews</div></div>
+            <div class="platform-stat"><div class="platform-stat-value">0</div><div class="platform-stat-label">Calls</div></div>
+          </div>
+          <div class="platform-actions">
+            <button class="platform-btn connect" onclick="connectPlatform('google')">🔗 Connect</button>
+            <button class="platform-btn" onclick="manageChannels('google')">📍 Locations</button>
+          </div>
+        </div>
+
+        <!-- Quora -->
+        <div class="platform-card reveal" data-platform="quora">
+          <div class="platform-header">
+            <div class="platform-icon">❓</div>
+            <div class="platform-info">
+              <div class="platform-name">Quora</div>
+              <div class="platform-type">Answers • Spaces • Ads</div>
+            </div>
+          </div>
+          <div class="platform-stats">
+            <div class="platform-stat"><div class="platform-stat-value">0</div><div class="platform-stat-label">Followers</div></div>
+            <div class="platform-stat"><div class="platform-stat-value">0</div><div class="platform-stat-label">Answers</div></div>
+            <div class="platform-stat"><div class="platform-stat-value">0</div><div class="platform-stat-label">Views</div></div>
+          </div>
+          <div class="platform-actions">
+            <button class="platform-btn connect" onclick="connectPlatform('quora')">🔗 Connect</button>
+            <button class="platform-btn" onclick="manageChannels('quora')">💡 Spaces</button>
+          </div>
+        </div>
+
+        <!-- Medium -->
+        <div class="platform-card reveal" data-platform="medium">
+          <div class="platform-header">
+            <div class="platform-icon">📝</div>
+            <div class="platform-info">
+              <div class="platform-name">Medium</div>
+              <div class="platform-type">Articles • Publications</div>
+            </div>
+          </div>
+          <div class="platform-stats">
+            <div class="platform-stat"><div class="platform-stat-value">0</div><div class="platform-stat-label">Followers</div></div>
+            <div class="platform-stat"><div class="platform-stat-value">0</div><div class="platform-stat-label">Articles</div></div>
+            <div class="platform-stat"><div class="platform-stat-value">0</div><div class="platform-stat-label">Reads</div></div>
+          </div>
+          <div class="platform-actions">
+            <button class="platform-btn connect" onclick="connectPlatform('medium')">🔗 Connect</button>
+            <button class="platform-btn" onclick="manageChannels('medium')">📰 Publications</button>
+          </div>
+        </div>
+
+        <!-- Add More -->
+        <div class="platform-card reveal" style="border-style:dashed;display:flex;align-items:center;justify-content:center;min-height:250px;cursor:pointer" onclick="addCustomPlatform()">
+          <div style="text-align:center">
+            <div style="font-size:48px;margin-bottom:10px;opacity:0.5">➕</div>
+            <div style="font-size:13px;color:#d4af37;letter-spacing:2px">ADD PLATFORM</div>
+            <div style="font-size:10px;opacity:0.6;margin-top:5px">Custom integration</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- CONTENT STUDIO -->
+<div id="tab-studio" class="tab-content">
+  <section class="section">
+    <div class="section-header reveal">
+      <div class="section-label">Create Once • Adapt Everywhere</div>
+      <h2 class="section-title">Content Studio</h2>
+      <p class="section-subtitle">Craft your content with platform-specific optimization. Auto-adapt for each channel.</p>
+    </div>
+
+    <div class="studio-container">
+      <div class="studio-grid">
+        
+        <div class="studio-panel reveal">
+          <h3>🎨 Content Creator</h3>
+          
+          <label class="studio-label">Content Type</label>
+          <select class="studio-select" id="contentType" onchange="updatePreview()">
+            <option value="post">📝 Text Post</option>
+            <option value="image">🖼️ Image Post</option>
+            <option value="video">🎥 Video</option>
+            <option value="article">📄 Long Article</option>
+            <option value="ad">📢 Advertisement</option>
+            <option value="story">📱 Story/Reel</option>
+          </select>
+
+          <label class="studio-label">Headline / Title</label>
+          <input type="text" class="studio-input" id="contentTitle" placeholder="Catchy headline..." oninput="updatePreview()">
+
+          <label class="studio-label">Main Content</label>
+          <textarea class="studio-input studio-textarea" id="contentBody" placeholder="Write your content here. We'll auto-adapt it for each platform..." oninput="updatePreview()"></textarea>
+
+          <label class="studio-label">Call-to-Action</label>
+          <input type="text" class="studio-input" id="contentCTA" placeholder="e.g., Book Free Consultation →" oninput="updatePreview()">
+
+          <label class="studio-label">Hashtags / Keywords</label>
+          <input type="text" class="studio-input" id="contentTags" placeholder="#RealEstate #Jaipur #Investment" oninput="updatePreview()">
+
+          <label class="studio-label">Media URL (Image/Video)</label>
+          <input type="text" class="studio-input" id="contentMedia" placeholder="https://...">
+
+          <label class="studio-label">Target Platforms</label>
+          <div class="platform-selector" id="platformSelector">
+            <label class="platform-check selected"><input type="checkbox" checked data-platform="youtube"><span class="platform-check-icon">📺</span><span class="platform-check-label">YouTube</span></label>
+            <label class="platform-check selected"><input type="checkbox" checked data-platform="linkedin"><span class="platform-check-icon">💼</span><span class="platform-check-label">LinkedIn</span></label>
+            <label class="platform-check selected"><input type="checkbox" checked data-platform="facebook"><span class="platform-check-icon">📘</span><span class="platform-check-label">Facebook</span></label>
+            <label class="platform-check"><input type="checkbox" data-platform="instagram"><span class="platform-check-icon">📷</span><span class="platform-check-label">Instagram</span></label>
+            <label class="platform-check"><input type="checkbox" data-platform="twitter"><span class="platform-check-icon">🐦</span><span class="platform-check-label">Twitter/X</span></label>
+            <label class="platform-check"><input type="checkbox" data-platform="whatsapp"><span class="platform-check-icon">💬</span><span class="platform-check-label">WhatsApp</span></label>
+            <label class="platform-check"><input type="checkbox" data-platform="telegram"><span class="platform-check-icon">✈️</span><span class="platform-check-label">Telegram</span></label>
+            <label class="platform-check"><input type="checkbox" data-platform="pinterest"><span class="platform-check-icon">📌</span><span class="platform-check-label">Pinterest</span></label>
+          </div>
+
+          <div class="publish-bar">
+            <button class="publish-btn" onclick="saveAsTemplate()">💾 Save as Template</button>
+            <button class="publish-btn schedule" onclick="switchTab('publish')">🚀 Go to Publish</button>
+          </div>
+        </div>
+
+        <div class="studio-panel reveal">
+          <h3>👁️ Live Preview</h3>
+          
+          <div class="preview-box" id="previewBox">
+            <div class="preview-header">
+              <div class="preview-platform" id="previewPlatform">📺 YouTube</div>
+              <div class="preview-char" id="previewChar">0 / 5000</div>
+            </div>
+            <div class="preview-content" id="previewContent">
+              Start typing to see your content preview here...
+            </div>
+          </div>
+
+          <div style="margin-top:15px">
+            <label class="studio-label">Platform-Specific Adaptations</label>
+            <div style="display:flex;flex-direction:column;gap:8px;margin-top:8px" id="adaptationList">
+              <div style="padding:10px;background:rgba(0,0,0,0.3);border-radius:8px;font-size:11px">
+                <strong style="color:#d4af37">📺 YouTube:</strong> Title + Description + Tags optimized for search
+              </div>
+              <div style="padding:10px;background:rgba(0,0,0,0.3);border-radius:8px;font-size:11px">
+                <strong style="color:#d4af37">💼 LinkedIn:</strong> Professional tone, hashtags limited to 5
+              </div>
+              <div style="padding:10px;background:rgba(0,0,0,0.3);border-radius:8px;font-size:11px">
+                <strong style="color:#d4af37">📘 Facebook:</strong> Engaging hook, emoji-friendly, shareable
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ONE-CLICK PUBLISH -->
+<div id="tab-publish" class="tab-content">
+  <section class="section">
+    <div class="section-header reveal">
+      <div class="section-label">Select • Click • Published Everywhere</div>
+      <h2 class="section-title">One-Click Publish</h2>
+      <p class="section-subtitle">Select your content, choose platforms, click publish. Done.</p>
+    </div>
+
+    <div class="studio-container">
+      
+      <div class="studio-panel reveal" style="margin-bottom:25px">
+        <h3>📋 Saved Content Queue</h3>
+        <div id="contentQueue" style="display:flex;flex-direction:column;gap:10px">
+          <div style="padding:15px;background:rgba(0,0,0,0.3);border-radius:8px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
+            <div>
+              <div style="font-size:14px;color:#d4af37;margin-bottom:4px">🏠 Jaipur Property Investment Guide</div>
+              <div style="font-size:11px;opacity:0.7">Created: Today • 450 words • 3 hashtags</div>
+            </div>
+            <div style="display:flex;gap:6px">
+              <button class="action-btn small" onclick="previewContent(1)">👁️ Preview</button>
+              <button class="action-btn primary small" onclick="publishContent(1)">🚀 Publish</button>
+            </div>
+          </div>
+          <div style="padding:15px;background:rgba(0,0,0,0.3);border-radius:8px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
+            <div>
+              <div style="font-size:14px;color:#d4af37;margin-bottom:4px">💎 Luxury Villa Launch - C-Scheme</div>
+              <div style="font-size:11px;opacity:0.7">Created: Yesterday • Video 2:30 • 5 hashtags</div>
+            </div>
+            <div style="display:flex;gap:6px">
+              <button class="action-btn small" onclick="previewContent(2)">👁️ Preview</button>
+              <button class="action-btn primary small" onclick="publishContent(2)">🚀 Publish</button>
+            </div>
+          </div>
+          <div style="padding:15px;background:rgba(0,0,0,0.3);border-radius:8px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
+            <div>
+              <div style="font-size:14px;color:#d4af37;margin-bottom:4px">📊 Q4 Market Report - Jaipur Real Estate</div>
+              <div style="font-size:11px;opacity:0.7">Created: 2 days ago • Article • 8 hashtags</div>
+            </div>
+            <div style="display:flex;gap:6px">
+              <button class="action-btn small" onclick="previewContent(3)">👁️ Preview</button>
+              <button class="action-btn primary small" onclick="publishContent(3)">🚀 Publish</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="studio-panel reveal">
+        <h3>🚀 Bulk Publish Settings</h3>
+        
+        <label class="studio-label">Select All Content</label>
+        <div style="display:flex;gap:10px;margin-bottom:15px;flex-wrap:wrap">
+          <button class="action-btn" onclick="selectAll()">✅ Select All</button>
+          <button class="action-btn" onclick="deselectAll()">❌ Deselect All</button>
+        </div>
+
+        <label class="studio-label">Target Platforms (All Content)</label>
+        <div class="platform-selector">
+          <label class="platform-check selected"><input type="checkbox" checked><span class="platform-check-icon">📺</span><span class="platform-check-label">YouTube</span></label>
+          <label class="platform-check selected"><input type="checkbox" checked><span class="platform-check-icon">💼</span><span class="platform-check-label">LinkedIn</span></label>
+          <label class="platform-check selected"><input type="checkbox" checked><span class="platform-check-icon">📘</span><span class="platform-check-label">Facebook</span></label>
+          <label class="platform-check selected"><input type="checkbox" checked><span class="platform-check-icon">📷</span><span class="platform-check-label">Instagram</span></label>
+          <label class="platform-check"><input type="checkbox"><span class="platform-check-icon">🐦</span><span class="platform-check-label">Twitter</span></label>
+          <label class="platform-check"><input type="checkbox"><span class="platform-check-icon">💬</span><span class="platform-check-label">WhatsApp</span></label>
+        </div>
+
+        <label class="studio-label">Publish Mode</label>
+        <select class="studio-select">
+          <option>🚀 Publish Now (Instant)</option>
+          <option>⏰ Schedule for Later</option>
+          <option>📅 Stagger (1 per hour)</option>
+          <option>🎯 Peak Time Optimization</option>
+        </select>
+
+        <div class="publish-bar">
+          <button class="publish-btn" onclick="bulkPublish()">🚀 PUBLISH ALL NOW</button>
+          <button class="publish-btn schedule" onclick="showToast('📅','Scheduler opened','info')">⏰ Schedule</button>
+        </div>
+      </div>
+
+    </div>
+  </section>
+</div>
+
+<!-- INQUIRY COMMAND CENTER -->
+<div id="tab-inquiries" class="tab-content">
+  <section class="section">
+    <div class="section-header reveal">
+      <div class="section-label"><span class="live-dot"></span>Live Feed • All Platforms</div>
+      <h2 class="section-title">Inquiry Command Center</h2>
+      <p class="section-subtitle">Every inquiry from every platform — aggregated, prioritized, actionable.</p>
+    </div>
+
+    <div class="command-container">
+      
+      <div class="command-stats reveal">
+        <div class="command-stat"><div class="command-stat-value" id="inqTotal">47</div><div class="command-stat-label">Total Today</div><div class="command-stat-change">↑ 23% vs yesterday</div></div>
+        <div class="command-stat"><div class="command-stat-value" id="inqNew">12</div><div class="command-stat-label">New Unread</div><div class="command-stat-change">🔴 Live</div></div>
+        <div class="command-stat"><div class="command-stat-value" id="inqHot">8</div><div class="command-stat-label">High Priority</div><div class="command-stat-change">₹5Cr+ budget</div></div>
+        <div class="command-stat"><div class="command-stat-value" id="inqResponse">4 min</div><div class="command-stat-label">Avg Response</div><div class="command-stat-change">↓ 2 min faster</div></div>
+        <div class="command-stat"><div class="command-stat-value" id="inqConversion">34%</div><div class="command-stat-label">Conversion Rate</div><div class="command-stat-change">↑ 5% this week</div></div>
+      </div>
+
+      <div class="alert-panel reveal">
+        <h3>🔔 Auto-Alert Settings</h3>
+        <div class="alert-row">
+          <div class="alert-info">
+            <div class="alert-title">💬 WhatsApp Alerts for New Inquiries</div>
+            <div class="alert-desc">Get instant WhatsApp message when new inquiry arrives from any platform</div>
+          </div>
+          <div class="toggle-switch active" onclick="toggleSwitch(this)"></div>
+        </div>
+        <div class="alert-row">
+          <div class="alert-info">
+            <div class="alert-title">💼 LinkedIn DM Notifications</div>
+            <div class="alert-desc">Forward LinkedIn inquiries to your WhatsApp for faster response</div>
+          </div>
+          <div class="toggle-switch active" onclick="toggleSwitch(this)"></div>
+        </div>
+        <div class="alert-row">
+          <div class="alert-info">
+            <div class="alert-title">📧 Email Digest (Hourly)</div>
+            <div class="alert-desc">Receive hourly summary of all inquiries across platforms</div>
+          </div>
+          <div class="toggle-switch" onclick="toggleSwitch(this)"></div>
+        </div>
+        <div class="alert-row">
+          <div class="alert-info">
+            <div class="alert-title">🔥 High-Priority Alerts (Instant)</div>
+            <div class="alert-desc">Instant alert for inquiries with budget > ₹1 Cr or NRI clients</div>
+          </div>
+          <div class="toggle-switch active" onclick="toggleSwitch(this)"></div>
+        </div>
+      </div>
+
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;flex-wrap:wrap;gap:10px" class="reveal">
+        <h3 style="color:#d4af37;font-size:18px;font-weight:300;letter-spacing:2px;text-transform:uppercase">📨 Live Inquiry Feed</h3>
+        <div style="display:flex;gap:8px">
+          <button class="action-btn" onclick="filterInquiries('all')">All</button>
+          <button class="action-btn" onclick="filterInquiries('new')">New</button>
+          <button class="action-btn" onclick="filterInquiries('hot')">🔥 Hot</button>
+          <button class="action-btn" onclick="refreshInquiries()">🔄 Refresh</button>
+        </div>
+      </div>
+
+      <div class="inquiry-list" id="inquiryList">
+        
+        <div class="inquiry-item new reveal">
+          <div class="inquiry-header">
+            <div class="inquiry-source">
+              <div class="inquiry-source-icon">💼</div>
+              <div class="inquiry-source-info">
+                <h4>Rajesh Kumar (LinkedIn)</h4>
+                <p>NRI Investor • Dubai • Budget: ₹2.5 Cr</p>
+              </div>
+            </div>
+            <div class="inquiry-time">2 minutes ago</div>
+          </div>
+          <div class="inquiry-body">"Looking for premium 4BHK villa in C-Scheme or Vaishali Nagar. Need RERA verified, ready to move. Can we schedule a video call this weekend?"</div>
+          <div class="inquiry-meta">
+            <span class="inquiry-tag">🔥 HIGH PRIORITY</span>
+            <span class="inquiry-tag">🌍 NRI</span>
+            <span class="inquiry-tag">💰 ₹2.5Cr+</span>
+            <span class="inquiry-tag">🏡 Villa</span>
+          </div>
+          <div class="inquiry-actions">
+            <button class="inquiry-btn whatsapp" onclick="respondWhatsApp('Rajesh Kumar','+971501234567')">💬 WhatsApp Reply</button>
+            <button class="inquiry-btn linkedin" onclick="respondLinkedIn('Rajesh Kumar')">💼 LinkedIn DM</button>
+            <button class="inquiry-btn primary" onclick="assignAdvisor('Rajesh Kumar')">👤 Assign Advisor</button>
+            <button class="inquiry-btn" onclick="markDone(this)">✓ Mark Done</button>
+          </div>
+        </div>
+
+        <div class="inquiry-item new reveal">
+          <div class="inquiry-header">
+            <div class="inquiry-source">
+              <div class="inquiry-source-icon">📘</div>
+              <div class="inquiry-source-info">
+                <h4>Priya Sharma (Facebook)</h4>
+                <p>First-time Buyer • Jaipur • Budget: ₹55 Lakh</p>
+              </div>
+            </div>
+            <div class="inquiry-time">8 minutes ago</div>
+          </div>
+          <div class="inquiry-body">"Saw your post about 3BHK in Jagatpura. Is it still available? My husband works at Infosys. We need home loan assistance too."</div>
+          <div class="inquiry-meta">
+            <span class="inquiry-tag">🏠 First-Time Buyer</span>
+            <span class="inquiry-tag">💰 ₹55L</span>
+            <span class="inquiry-tag">🏦 Loan Needed</span>
+          </div>
+          <div class="inquiry-actions">
+            <button class="inquiry-btn whatsapp" onclick="respondWhatsApp('Priya Sharma','+919876543210')">💬 WhatsApp Reply</button>
+            <button class="inquiry-btn primary" onclick="sendPropertyDetails('Priya Sharma')">📄 Send Details</button>
+            <button class="inquiry-btn" onclick="markDone(this)">✓ Mark Done</button>
+          </div>
+        </div>
+
+        <div class="inquiry-item new reveal">
+          <div class="inquiry-header">
+            <div class="inquiry-source">
+              <div class="inquiry-source-icon">📺</div>
+              <div class="inquiry-source-info">
+                <h4>Amit Verma (YouTube Comment)</h4>
+                <p>Business Owner • Budget: ₹5 Cr+ • Commercial</p>
+              </div>
+            </div>
+            <div class="inquiry-time">15 minutes ago</div>
+          </div>
+          <div class="inquiry-body">"Your video on DMIC corridor was excellent. I'm looking to invest in warehouse land near Kishangarh. Can you arrange a site visit next week?"</div>
+          <div class="inquiry-meta">
+            <span class="inquiry-tag">🔥 HIGH PRIORITY</span>
+            <span class="inquiry-tag">🏭 Commercial</span>
+            <span class="inquiry-tag">💰 ₹5Cr+</span>
+            <span class="inquiry-tag">📍 Site Visit</span>
+          </div>
+          <div class="inquiry-actions">
+            <button class="inquiry-btn whatsapp" onclick="respondWhatsApp('Amit Verma','+919876543211')">💬 WhatsApp Reply</button>
+            <button class="inquiry-btn primary" onclick="scheduleSiteVisit('Amit Verma')">📅 Schedule Visit</button>
+            <button class="inquiry-btn" onclick="markDone(this)">✓ Mark Done</button>
+          </div>
+        </div>
+
+        <div class="inquiry-item reveal">
+          <div class="inquiry-header">
+            <div class="inquiry-source">
+              <div class="inquiry-source-icon">📷</div>
+              <div class="inquiry-source-info">
+                <h4>Sneha Kapoor (Instagram DM)</h4>
+                <p>Young Professional • Budget: ₹45 Lakh</p>
+              </div>
+            </div>
+            <div class="inquiry-time">1 hour ago</div>
+          </div>
+          <div class="inquiry-body">"Love the interiors in your reel! Do you have similar 2BHK options in Mansarovar? I'm a software engineer, looking for my first home."</div>
+          <div class="inquiry-meta">
+            <span class="inquiry-tag">💼 IT Professional</span>
+            <span class="inquiry-tag">💰 ₹45L</span>
+            <span class="inquiry-tag">🏠 2BHK</span>
+          </div>
+          <div class="inquiry-actions">
+            <button class="inquiry-btn whatsapp" onclick="respondWhatsApp('Sneha Kapoor','+919876543212')">💬 WhatsApp Reply</button>
+            <button class="inquiry-btn primary" onclick="sendPropertyDetails('Sneha Kapoor')">📄 Send Details</button>
+            <button class="inquiry-btn" onclick="markDone(this)">✓ Mark Done</button>
+          </div>
+        </div>
+
+        <div class="inquiry-item reveal">
+          <div class="inquiry-header">
+            <div class="inquiry-source">
+              <div class="inquiry-source-icon">💬</div>
+              <div class="inquiry-source-info">
+                <h4>Vikram Singh (WhatsApp Business)</h4>
+                <p>Legacy Builder • Budget: ₹10 Cr+ • Land</p>
+              </div>
+            </div>
+            <div class="inquiry-time">2 hours ago</div>
+          </div>
+          <div class="inquiry-body">"Looking for 10+ acres near Ajmer Road for residential project. Joint development possible. Need complete legal due diligence."</div>
+          <div class="inquiry-meta">
+            <span class="inquiry-tag">🔥 HIGH PRIORITY</span>
+            <span class="inquiry-tag">🏛️ Legacy Builder</span>
+            <span class="inquiry-tag">💰 ₹10Cr+</span>
+            <span class="inquiry-tag">🤝 JV Possible</span>
+          </div>
+          <div class="inquiry-actions">
+            <button class="inquiry-btn whatsapp" onclick="respondWhatsApp('Vikram Singh','+919876543213')">💬 WhatsApp Reply</button>
+            <button class="inquiry-btn primary" onclick="arrangeMeeting('Vikram Singh')">🤝 Arrange Meeting</button>
+            <button class="inquiry-btn" onclick="markDone(this)">✓ Mark Done</button>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+</div>
+
+<!-- AUTO-ALERTS -->
+<div id="tab-alerts" class="tab-content">
+  <section class="section">
+    <div class="section-header reveal">
+      <div class="section-label">Never Miss an Opportunity</div>
+      <h2 class="section-title">Auto-Alert System</h2>
+      <p class="section-subtitle">Configure intelligent alerts across WhatsApp, LinkedIn, Email, and SMS. Real-time, always on.</p>
+    </div>
+
+    <div class="studio-container">
+      
+      <div class="alert-panel reveal">
+        <h3>💬 WhatsApp Auto-Alerts</h3>
+        <div class="alert-row">
+          <div class="alert-info">
+            <div class="alert-title">New Inquiry Alert</div>
+            <div class="alert-desc">Instant WhatsApp when any platform gets new inquiry</div>
+          </div>
+          <div class="toggle-switch active" onclick="toggleSwitch(this)"></div>
+        </div>
+        <div class="alert-row">
+          <div class="alert-info">
+            <div class="alert-title">High-Priority Inquiry (₹1Cr+)</div>
+            <div class="alert-desc">Special alert with 🔥 emoji for premium leads</div>
+          </div>
+          <div class="toggle-switch active" onclick="toggleSwitch(this)"></div>
+        </div>
+        <div class="alert-row">
+          <div class="alert-info">
+            <div class="alert-title">NRI Client Alert</div>
+            <div class="alert-desc">Instant notification for NRI inquiries (high conversion)</div>
+          </div>
+          <div class="toggle-switch active" onclick="toggleSwitch(this)"></div>
+        </div>
+        <div class="alert-row">
+          <div class="alert-info">
+            <div class="alert-title">Daily Summary (9 PM)</div>
+            <div class="alert-desc">End-of-day summary of all inquiries and responses</div>
+          </div>
+          <div class="toggle-switch" onclick="toggleSwitch(this)"></div>
+        </div>
+      </div>
+
+      <div class="alert-panel reveal">
+        <h3>💼 LinkedIn Auto-Alerts</h3>
+        <div class="alert-row">
+          <div class="alert-info">
+            <div class="alert-title">Connection Request from HNI</div>
+            <div class="alert-desc">Alert when C-level exec or business owner connects</div>
+          </div>
+          <div class="toggle-switch active" onclick="toggleSwitch(this)"></div>
+        </div>
+        <div class="alert-row">
+          <div class="alert-info">
+            <div class="alert-title">Post Engagement Spike</div>
+            <div class="alert-desc">Alert when post gets 50+ likes/comments in 1 hour</div>
+          </div>
+          <div class="toggle-switch" onclick="toggleSwitch(this)"></div>
+        </div>
+        <div class="alert-row">
+          <div class="alert-info">
+            <div class="alert-title">Message from 1st Degree Connection</div>
+            <div class="alert-desc">Instant LinkedIn DM notification</div>
+          </div>
+          <div class="toggle-switch active" onclick="toggleSwitch(this)"></div>
+        </div>
+      </div>
+
+      <div class="alert-panel reveal">
+        <h3>📧 Email Digest Alerts</h3>
+        <div class="alert-row">
+          <div class="alert-info">
+            <div class="alert-title">Hourly Inquiry Digest</div>
+            <div class="alert-desc">Every hour, receive email with all new inquiries</div>
+          </div>
+          <div class="toggle-switch" onclick="toggleSwitch(this)"></div>
+        </div>
+        <div class="alert-row">
+          <div class="alert-info">
+            <div class="alert-title">Daily Performance Report</div>
+            <div class="alert-desc">End-of-day analytics across all platforms</div>
+          </div>
+          <div class="toggle-switch active" onclick="toggleSwitch(this)"></div>
+        </div>
+        <div class="alert-row">
+          <div class="alert-info">
+            <div class="alert-title">Weekly Strategy Insights</div>
+            <div class="alert-desc">Every Sunday — what worked, what to improve</div>
+          </div>
+          <div class="toggle-switch active" onclick="toggleSwitch(this)"></div>
+        </div>
+      </div>
+
+      <div class="alert-panel reveal">
+        <h3>🔧 Custom Alert Rules</h3>
+        <div style="padding:15px;background:rgba(0,0,0,0.3);border-radius:8px;margin-bottom:10px">
+          <label class="studio-label">Alert Name</label>
+          <input type="text" class="studio-input" placeholder="e.g., Commercial Inquiry > ₹5Cr">
+          <label class="studio-label">Trigger Condition</label>
+          <select class="studio-select">
+            <option>Budget greater than ₹X</option>
+            <option>From specific location</option>
+            <option>Specific property type</option>
+            <option>NRI client</option>
+            <option>Commercial inquiry</option>
+          </select>
+          <label class="studio-label">Alert Channel</label>
+          <select class="studio-select">
+            <option>WhatsApp + LinkedIn + Email</option>
+            <option>WhatsApp only</option>
+            <option>Email only</option>
+            <option>SMS only</option>
+          </select>
+          <button class="publish-btn" style="margin-top:10px" onclick="showToast('✅','Custom alert saved','success')">💾 Save Alert Rule</button>
+        </div>
+      </div>
+
+    </div>
+  </section>
+</div>
+
+<!-- TEMPLATES -->
+<div id="tab-templates" class="tab-content">
+  <section class="section">
+    <div class="section-header reveal">
+      <div class="section-label">Reuse • Refine • Republish</div>
+      <h2 class="section-title">Template Library</h2>
+      <p class="section-subtitle">Pre-built templates for every scenario. Customize and publish in seconds.</p>
+    </div>
+
+    <div class="template-grid">
+      
+      <div class="template-card reveal">
+        <div class="template-header">
+          <div class="template-name">🏠 Property Launch Announcement</div>
+          <div class="template-badge">Most Used</div>
+        </div>
+        <div class="template-preview">Exciting news! 🎉 We're launching [Property Name] in [Location] — [BHK] starting at ₹[Price]. [Key features]. Book your site visit today!</div>
+        <div class="template-tags">
+          <span class="template-tag">Launch</span>
+          <span class="template-tag">Residential</span>
+          <span class="template-tag">All Platforms</span>
+        </div>
+        <div class="template-actions">
+          <button class="action-btn small" onclick="useTemplate(1)">📋 Use Template</button>
+          <button class="action-btn small" onclick="editTemplate(1)">✏️ Edit</button>
+        </div>
+      </div>
+
+      <div class="template-card reveal">
+        <div class="template-header">
+          <div class="template-name">📊 Market Report Share</div>
+          <div class="template-badge">High Engagement</div>
+        </div>
+        <div class="template-preview">Q4 2026 Jaipur Real Estate Report is out! 📈 Key insights: [Location] up X%, [Trend] emerging. Download full report → [Link]</div>
+        <div class="template-tags">
+          <span class="template-tag">Report</span>
+          <span class="template-tag">Educational</span>
+          <span class="template-tag">LinkedIn</span>
+        </div>
+        <div class="template-actions">
+          <button class="action-btn small" onclick="useTemplate(2)">📋 Use Template</button>
+          <button class="action-btn small" onclick="editTemplate(2)">✏️ Edit</button>
+        </div>
+      </div>
+
+      <div class="template-card reveal">
+        <div class="template-header">
+          <div class="template-name">🎥 Video Teaser</div>
+          <div class="template-badge">YouTube</div>
+        </div>
+        <div class="template-preview">NEW VIDEO 🎥 "5 Mistakes First-Time Property Buyers Make in Jaipur" — Watch till end for the #1 mistake that costs lakhs! ▶️ [Link]</div>
+        <div class="template-tags">
+          <span class="template-tag">Video</span>
+          <span class="template-tag">Educational</span>
+          <span class="template-tag">YouTube</span>
+        </div>
+        <div class="template-actions">
+          <button class="action-btn small" onclick="useTemplate(3)">📋 Use Template</button>
+          <button class="action-btn small" onclick="editTemplate(3)">✏️ Edit</button>
+        </div>
+      </div>
+
+      <div class="template-card reveal">
+        <div class="template-header">
+          <div class="template-name">📢 Ad Copy - Premium Property</div>
+          <div class="template-badge">High ROI</div>
+        </div>
+        <div class="template-preview">🏛️ LUXURY LIVING REDEFINED. [Property] in [Location] — [USP]. Starting ₹[Price]. Limited units. Book FREE consultation → [Link]</div>
+        <div class="template-tags">
+          <span class="template-tag">Advertisement</span>
+          <span class="template-tag">Premium</span>
+          <span class="template-tag">Facebook Ads</span>
+        </div>
+        <div class="template-actions">
+          <button class="action-btn small" onclick="useTemplate(4)">📋 Use Template</button>
+          <button class="action-btn small" onclick="editTemplate(4)">✏️ Edit</button>
+        </div>
+      </div>
+
+      <div class="template-card reveal">
+        <div class="template-header">
+          <div class="template-name">🌍 NRI Investor Pitch</div>
+          <div class="template-badge">High Conversion</div>
+        </div>
+        <div class="template-preview">Invest in Jaipur from anywhere in the world 🌍 RERA-verified • Complete legal handling • Video site tours • Property management. Start at ₹[Price].</div>
+        <div class="template-tags">
+          <span class="template-tag">NRI</span>
+          <span class="template-tag">Investment</span>
+          <span class="template-tag">LinkedIn</span>
+        </div>
+        <div class="template-actions">
+          <button class="action-btn small" onclick="useTemplate(5)">📋 Use Template</button>
+          <button class="action-btn small" onclick="editTemplate(5)">✏️ Edit</button>
+        </div>
+      </div>
+
+      <div class="template-card reveal">
+        <div class="template-header">
+          <div class="template-name">🎉 Client Testimonial</div>
+          <div class="template-badge">Trust Builder</div>
+        </div>
+        <div class="template-preview">"Serenity helped us find our dream home in just 3 weeks!" - [Client Name], [Location]. Ready to find yours? Book FREE consultation → [Link]</div>
+        <div class="template-tags">
+          <span class="template-tag">Testimonial</span>
+          <span class="template-tag">Social Proof</span>
+          <span class="template-tag">All Platforms</span>
+        </div>
+        <div class="template-actions">
+          <button class="action-btn small" onclick="useTemplate(6)">📋 Use Template</button>
+          <button class="action-btn small" onclick="editTemplate(6)">✏️ Edit</button>
+        </div>
+      </div>
+
+      <div class="template-card reveal" style="border-style:dashed;display:flex;align-items:center;justify-content:center;min-height:200px;cursor:pointer" onclick="createNewTemplate()">
+        <div style="text-align:center">
+          <div style="font-size:42px;margin-bottom:10px;opacity:0.5">➕</div>
+          <div style="font-size:13px;color:#d4af37;letter-spacing:2px">CREATE NEW TEMPLATE</div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+</div>
+
+<!-- SCHEDULER -->
+<div id="tab-scheduler" class="tab-content">
+  <section class="section">
+    <div class="section-header reveal">
+      <div class="section-label">Plan Ahead • Publish Automatically</div>
+      <h2 class="section-title">Content Scheduler</h2>
+      <p class="section-subtitle">Schedule posts across platforms. We'll publish at optimal times automatically.</p>
+    </div>
+
+    <div class="scheduler-container">
+      
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;flex-wrap:wrap;gap:10px" class="reveal">
+        <h3 style="color:#d4af37;font-size:18px;font-weight:300;letter-spacing:2px">📅 December 2026</h3>
+        <div style="display:flex;gap:8px">
+          <button class="action-btn" onclick="changeMonth(-1)">← Prev</button>
+          <button class="action-btn primary" onclick="scheduleNewPost()">➕ Schedule Post</button>
+          <button class="action-btn" onclick="changeMonth(1)">Next →</button>
+        </div>
+      </div>
+
+      <div class="calendar-grid reveal">
+        <div class="calendar-header">Mon</div>
+        <div class="calendar-header">Tue</div>
+        <div class="calendar-header">Wed</div>
+        <div class="calendar-header">Thu</div>
+        <div class="calendar-header">Fri</div>
+        <div class="calendar-header">Sat</div>
+        <div class="calendar-header">Sun</div>
+        
+        <div class="calendar-day"><div class="calendar-date">1</div></div>
+        <div class="calendar-day has-post"><div class="calendar-date">2</div><div class="calendar-post">📺 YT: Property Guide</div></div>
+        <div class="calendar-day"><div class="calendar-date">3</div></div>
+        <div class="calendar-day has-post"><div class="calendar-date">4</div><div class="calendar-post">💼 LI: Market Report</div></div>
+        <div class="calendar-day"><div class="calendar-date">5</div></div>
+        <div class="calendar-day has-post"><div class="calendar-date">6</div><div class="calendar-post">📘 FB: Villa Launch</div><div class="calendar-post">📷 IG: Reel</div></div>
+        <div class="calendar-day has-post"><div class="calendar-date">7</div><div class="calendar-post">💬 WA: Broadcast</div></div>
+        
+        <div class="calendar-day"><div class="calendar-date">8</div></div>
+        <div class="calendar-day today has-post"><div class="calendar-date">9</div><div class="calendar-post">📺 YT: NRI Guide</div><div class="calendar-post">💼 LI: Testimonial</div></div>
+        <div class="calendar-day has-post"><div class="calendar-date">10</div><div class="calendar-post">📘 FB: Ad Campaign</div></div>
+        <div class="calendar-day"><div class="calendar-date">11</div></div>
+        <div class="calendar-day has-post"><div class="calendar-date">12</div><div class="calendar-post">💼 LI: Article</div></div>
+        <div class="calendar-day has-post"><div class="calendar-date">13</div><div class="calendar-post">📷 IG: Story Series</div></div>
+        <div class="calendar-day"><div class="calendar-date">14</div></div>
+        
+        <div class="calendar-day has-post"><div class="calendar-date">15</div><div class="calendar-post">📺 YT: Weekly Update</div></div>
+        <div class="calendar-day"><div class="calendar-date">16</div></div>
+        <div class="calendar-day has-post"><div class="calendar-date">17</div><div class="calendar-post">💼 LI: Insight Post</div></div>
+        <div class="calendar-day"><div class="calendar-date">18</div></div>
+        <div class="calendar-day has-post"><div class="calendar-date">19</div><div class="calendar-post">📘 FB: Event Promo</div></div>
+        <div class="calendar-day has-post"><div class="calendar-date">20</div><div class="calendar-post">💬 WA: Newsletter</div></div>
+        <div class="calendar-day"><div class="calendar-date">21</div></div>
+        
+        <div class="calendar-day"><div class="calendar-date">22</div></div>
+        <div class="calendar-day has-post"><div class="calendar-date">23</div><div class="calendar-post">📺 YT: Year Review</div></div>
+        <div class="calendar-day"><div class="calendar-date">24</div></div>
+        <div class="calendar-day"><div class="calendar-date">25</div></div>
+        <div class="calendar-day has-post"><div class="calendar-date">26</div><div class="calendar-post">💼 LI: 2027 Predictions</div></div>
+        <div class="calendar-day"><div class="calendar-date">27</div></div>
+        <div class="calendar-day has-post"><div class="calendar-date">28</div><div class="calendar-post">📘 FB: New Year Offer</div></div>
+        
+        <div class="calendar-day"><div class="calendar-date">29</div></div>
+        <div class="calendar-day"><div class="calendar-date">30</div></div>
+        <div class="calendar-day has-post"><div class="calendar-date">31</div><div class="calendar-post">💬 WA: NY Greetings</div></div>
+        <div class="calendar-day"></div>
+        <div class="calendar-day"></div>
+        <div class="calendar-day"></div>
+        <div class="calendar-day"></div>
+      </div>
+
+      <div style="margin-top:25px;padding:20px;background:rgba(212,175,55,0.03);border:1px solid rgba(212,175,55,0.2);border-radius:12px" class="reveal">
+        <h3 style="color:#d4af37;font-size:16px;font-weight:300;letter-spacing:2px;margin-bottom:15px">⏰ Optimal Posting Times</h3>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px">
+          <div style="padding:12px;background:rgba(0,0,0,0.3);border-radius:8px;text-align:center">
+            <div style="font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#d4af37;margin-bottom:6px">LinkedIn</div>
+            <div style="font-size:14px;color:#fff">Tue-Thu • 8-10 AM</div>
+          </div>
+          <div style="padding:12px;background:rgba(0,0,0,0.3);border-radius:8px;text-align:center">
+            <div style="font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#d4af37;margin-bottom:6px">Facebook</div>
+            <div style="font-size:14px;color:#fff">Wed-Fri • 1-3 PM</div>
+          </div>
+          <div style="padding:12px;background:rgba(0,0,0,0.3);border-radius:8px;text-align:center">
+            <div style="font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#d4af37;margin-bottom:6px">Instagram</div>
+            <div style="font-size:14px;color:#fff">Daily • 6-9 PM</div>
+          </div>
+          <div style="padding:12px;background:rgba(0,0,0,0.3);border-radius:8px;text-align:center">
+            <div style="font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#d4af37;margin-bottom:6px">YouTube</div>
+            <div style="font-size:14px;color:#fff">Sat-Sun • 10 AM-12 PM</div>
+          </div>
+          <div style="padding:12px;background:rgba(0,0,0,0.3);border-radius:8px;text-align:center">
+            <div style="font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#d4af37;margin-bottom:6px">WhatsApp</div>
+            <div style="font-size:14px;color:#fff">Tue-Thu • 7-9 PM</div>
+          </div>
+          <div style="padding:12px;background:rgba(0,0,0,0.3);border-radius:8px;text-align:center">
+            <div style="font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#d4af37;margin-bottom:6px">Twitter</div>
+            <div style="font-size:14px;color:#fff">Mon-Fri • 9-11 AM</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+</div>
+
+<!-- ANALYTICS -->
+<div id="tab-analytics" class="tab-content">
+  <section class="section">
+    <div class="section-header reveal">
+      <div class="section-label">Data-Driven Decisions</div>
+      <h2 class="section-title">Analytics Dashboard</h2>
+      <p class="section-subtitle">Real-time performance across all platforms. Know what works. Double down.</p>
+    </div>
+
+    <div class="analytics-container">
+      
+      <div class="analytics-grid reveal">
+        <div class="analytics-card">
+          <div class="analytics-title">Total Reach (30 days)</div>
+          <div class="analytics-value">2.4M</div>
+          <div class="analytics-trend">↑ 34% vs last month</div>
+          <div class="analytics-chart">
+            <div class="chart-bar" style="height:30%"></div>
+            <div class="chart-bar" style="height:45%"></div>
+            <div class="chart-bar" style="height:40%"></div>
+            <div class="chart-bar" style="height:55%"></div>
+            <div class="chart-bar" style="height:65%"></div>
+            <div class="chart-bar" style="height:60%"></div>
+            <div class="chart-bar" style="height:75%"></div>
+            <div class="chart-bar" style="height:85%"></div>
+            <div class="chart-bar" style="height:80%"></div>
+            <div class="chart-bar" style="height:95%"></div>
+          </div>
+        </div>
+        <div class="analytics-card">
+          <div class="analytics-title">Total Inquiries</div>
+          <div class="analytics-value">847</div>
+          <div class="analytics-trend">↑ 23% vs last month</div>
+          <div class="analytics-chart">
+            <div class="chart-bar" style="height:40%"></div>
+            <div class="chart-bar" style="height:50%"></div>
+            <div class="chart-bar" style="height:45%"></div>
+            <div class="chart-bar" style="height:60%"></div>
+            <div class="chart-bar" style="height:70%"></div>
+            <div class="chart-bar" style="height:65%"></div>
+            <div class="chart-bar" style="height:80%"></div>
+            <div class="chart-bar" style="height:75%"></div>
+            <div class="chart-bar" style="height:90%"></div>
+            <div class="chart-bar" style="height:100%"></div>
+          </div>
+        </div>
+        <div class="analytics-card">
+          <div class="analytics-title">Conversion Rate</div>
+          <div class="analytics-value">34%</div>
+          <div class="analytics-trend">↑ 5% vs last month</div>
+          <div class="analytics-chart">
+            <div class="chart-bar" style="height:50%"></div>
+            <div class="chart-bar" style="height:55%"></div>
+            <div class="chart-bar" style="height:60%"></div>
+            <div class="chart-bar" style="height:58%"></div>
+            <div class="chart-bar" style="height:65%"></div>
+            <div class="chart-bar" style="height:70%"></div>
+            <div class="chart-bar" style="height:75%"></div>
+            <div class="chart-bar" style="height:78%"></div>
+            <div class="chart-bar" style="height:82%"></div>
+            <div class="chart-bar" style="height:90%"></div>
+          </div>
+        </div>
+        <div class="analytics-card">
+          <div class="analytics-title">Revenue Generated</div>
+          <div class="analytics-value">₹4.7 Cr</div>
+          <div class="analytics-trend">↑ 42% vs last month</div>
+          <div class="analytics-chart">
+            <div class="chart-bar" style="height:35%"></div>
+            <div class="chart-bar" style="height:45%"></div>
+            <div class="chart-bar" style="height:55%"></div>
+            <div class="chart-bar" style="height:60%"></div>
+            <div class="chart-bar" style="height:70%"></div>
+            <div class="chart-bar" style="height:75%"></div>
+            <div class="chart-bar" style="height:85%"></div>
+            <div class="chart-bar" style="height:90%"></div>
+            <div class="chart-bar" style="height:95%"></div>
+            <div class="chart-bar" style="height:100%"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="studio-panel reveal" style="margin-top:25px">
+        <h3>📊 Platform-wise Performance</h3>
+        <div style="display:flex;flex-direction:column;gap:12px;margin-top:15px">
+          
+          <div style="padding:15px;background:rgba(0,0,0,0.3);border-radius:8px">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+              <div style="display:flex;align-items:center;gap:10px"><span style="font-size:24px">💼</span><span style="font-size:14px;color:#d4af37">LinkedIn</span></div>
+              <div style="font-size:12px;color:#28a745">↑ 45% engagement</div>
+            </div>
+            <div style="height:6px;background:rgba(255,255,255,0.1);border-radius:3px;overflow:hidden"><div style="height:100%;width:85%;background:linear-gradient(90deg,#0077b5,#00a0dc);border-radius:3px"></div></div>
+            <div style="display:flex;justify-content:space-between;margin-top:6px;font-size:10px;opacity:0.7"><span>12,847 reach</span><span>234 inquiries</span><span>₹1.8 Cr revenue</span></div>
+          </div>
+
+          <div style="padding:15px;background:rgba(0,0,0,0.3);border-radius:8px">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+              <div style="display:flex;align-items:center;gap:10px"><span style="font-size:24px">📘</span><span style="font-size:14px;color:#d4af37">Facebook</span></div>
+              <div style="font-size:12px;color:#28a745">↑ 28% engagement</div>
+            </div>
+            <div style="height:6px;background:rgba(255,255,255,0.1);border-radius:3px;overflow:hidden"><div style="height:100%;width:72%;background:linear-gradient(90deg,#1877f2,#42a5f5);border-radius:3px"></div></div>
+            <div style="display:flex;justify-content:space-between;margin-top:6px;font-size:10px;opacity:0.7"><span>45,230 reach</span><span>189 inquiries</span><span>₹1.2 Cr revenue</span></div>
+          </div>
+
+          <div style="padding:15px;background:rgba(0,0,0,0.3);border-radius:8px">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+              <div style="display:flex;align-items:center;gap:10px"><span style="font-size:24px">📺</span><span style="font-size:14px;color:#d4af37">YouTube</span></div>
+              <div style="font-size:12px;color:#28a745">↑ 52% views</div>
+            </div>
+            <div style="height:6px;background:rgba(255,255,255,0.1);border-radius:3px;overflow:hidden"><div style="height:100%;width:68%;background:linear-gradient(90deg,#ff0000,#ff4444);border-radius:3px"></div></div>
+            <div style="display:flex;justify-content:space-between;margin-top:6px;font-size:10px;opacity:0.7"><span>1.2M views</span><span>156 inquiries</span><span>₹95 L revenue</span></div>
+          </div>
+
+          <div style="padding:15px;background:rgba(0,0,0,0.3);border-radius:8px">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+              <div style="display:flex;align-items:center;gap:10px"><span style="font-size:24px">💬</span><span style="font-size:14px;color:#d4af37">WhatsApp Business</span></div>
+              <div style="font-size:12px;color:#28a745">↑ 67% response rate</div>
+            </div>
+            <div style="height:6px;background:rgba(255,255,255,0.1);border-radius:3px;overflow:hidden"><div style="height:100%;width:92%;background:linear-gradient(90deg,#25D366,#128C7E);border-radius:3px"></div></div>
+            <div style="display:flex;justify-content:space-between;margin-top:6px;font-size:10px;opacity:0.7"><span>8,450 contacts</span><span>268 inquiries</span><span>₹75 L revenue</span></div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </section>
+</div>
+
+<footer>
+  <div class="footer-brand">Serenity • Multi-Platform Command Center</div>
+  <p class="footer-tagline">"One click. Every platform. Every inquiry. Every conversion."</p>
+  <div class="footer-social">
+    <a href="https://wa.me/919876543210" class="social-btn" target="_blank">💬</a>
+    <a href="https://t.me/serenityadvisors" class="social-btn" target="_blank">✈️</a>
+    <a href="tel:+919876543210" class="social-btn">📞</a>
+    <a href="mailto:advisors@serenity.legacy" class="social-btn">✉️</a>
+  </div>
+  <p style="margin-top:10px;font-size:12px;color:#f4e5b0">📞 +91 98765 43210 | ✉️ advisors@serenity.legacy</p>
+  <p style="margin-top:6px;font-size:11px;opacity:0.7">📍 C-Scheme, Jaipur, Rajasthan 302001</p>
+  <p style="margin-top:18px;font-size:10px;letter-spacing:2px;opacity:0.4;text-transform:uppercase">© 2026 Serenity PropTech • Multi-Platform Command Center • One-Click Publishing</p>
+</footer>
+
+<script>
+// ============ STATE ============
+let connectedPlatforms = JSON.parse(localStorage.getItem('connectedPlatforms') || '{}');
+let inquiries = JSON.parse(localStorage.getItem('inquiries') || '[]');
+let scheduledPosts = JSON.parse(localStorage.getItem('scheduledPosts') || '[]');
+
+// ============ TOAST ============
+function showToast(title, message, type='info', duration=4000){
+  const container = document.getElementById('toastContainer');
+  const toast = document.createElement('div');
+  toast.className = `toast ${type}`;
+  const icons = {success:'✅', info:'ℹ️', warning:'⚠️', error:'❌'};
+  toast.innerHTML = `<div class="toast-icon">${icons[type] || 'ℹ️'}</div><div class="toast-content"><div class="toast-title">${title}</div><div class="toast-message">${message}</div></div><button class="toast-close" onclick="this.parentElement.remove()">×</button>`;
+  container.appendChild(toast);
+  setTimeout(() => {
+    toast.style.opacity = '0';
+    toast.style.transform = 'translateX(400px)';
+    toast.style.transition = 'all 0.4s';
+    setTimeout(() => toast.remove(), 400);
+  }, duration);
+}
+
+// ============ TAB NAVIGATION ============
+function switchTab(tabName){
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  document.querySelector(`[data-tab="${tabName}"]`).classList.add('active');
+  document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+  document.getElementById('tab-' + tabName).classList.add('active');
+  window.scrollTo({top: 200, behavior: 'smooth'});
+}
+
+document.querySelectorAll('.nav-tab').forEach(tab => {
+  tab.addEventListener('click', function(){ switchTab(this.dataset.tab); });
+});
+
+// ============ PLATFORM CONNECTION ============
+function connectPlatform(platform){
+  const names = {
+    youtube:'YouTube', linkedin:'LinkedIn', facebook:'Facebook',
+    instagram:'Instagram', twitter:'Twitter/X', whatsapp:'WhatsApp Business',
+    telegram:'Telegram', pinterest:'Pinterest', google:'Google Business',
+    quora:'Quora', medium:'Medium'
+  };
+  
+  // Simulate OAuth flow
+  showToast('🔗 Connecting', `Redirecting to ${names[platform]}...`, 'info', 2000);
+  
+  setTimeout(() => {
+    connectedPlatforms[platform] = {
+      connected: true,
+      connectedAt: new Date().toISOString(),
+      stats: {
+        followers: Math.floor(Math.random() * 10000) + 1000,
+        posts: Math.floor(Math.random() * 500) + 50,
+        engagement: (Math.random() * 5 + 2).toFixed(1)
+      }
+    };
+    localStorage.setItem('connectedPlatforms', JSON.stringify(connectedPlatforms));
+    
+    // Update UI
+    const card = document.querySelector(`[data-platform="${platform}"]`);
+    if(card){
+      card.classList.add('connected');
+      const btn = card.querySelector('.platform-btn.connect');
+      if(btn){
+        btn.textContent = '✓ Connected';
+        btn.classList.remove('connect');
+        btn.classList.add('disconnect');
+        btn.onclick = () => disconnectPlatform(platform);
+      }
+      // Update stats
+      const stats = card.querySelectorAll('.platform-stat-value');
+      if(stats.length >= 3){
+        stats[0].textContent = connectedPlatforms[platform].stats.followers.toLocaleString();
+        stats[1].textContent = connectedPlatforms[platform].stats.posts;
+        stats[2].textContent = connectedPlatforms[platform].stats.engagement + '%';
+      }
+    }
+    
+    showToast('✅ Connected!', `${names[platform]} successfully connected`, 'success', 4000);
+  }, 1500);
+}
+
+function disconnectPlatform(platform){
+  if(!confirm('Disconnect this platform?')) return;
+  delete connectedPlatforms[platform];
+  localStorage.setItem('connectedPlatforms', JSON.stringify(connectedPlatforms));
+  
+  const card = document.querySelector(`[data-platform="${platform}"]`);
+  if(card){
+    card.classList.remove('connected');
+    const btn = card.querySelector('.platform-btn.disconnect');
+    if(btn){
+      btn.textContent = '🔗 Connect';
+      btn.classList.remove('disconnect');
+      btn.classList.add('connect');
+      btn.onclick = () => connectPlatform(platform);
+    }
+  }
+  showToast('🔌 Disconnected', 'Platform disconnected', 'info');
+}
+
+function manageChannels(platform){
+  const names = {
+    youtube:'YouTube Channels', linkedin:'LinkedIn Groups', facebook:'Facebook Pages',
+    instagram:'Instagram Accounts', twitter:'Twitter Accounts', whatsapp:'WhatsApp Numbers',
+    telegram:'Telegram Channels', pinterest:'Pinterest Boards', google:'Google Locations',
+    quora:'Quora Spaces', medium:'Medium Publications'
+  };
+  showToast('📋 ' + names[platform], 'Channel management would open in a real integration', 'info');
+}
+
+function addCustomPlatform(){
+  const name = prompt('Enter platform name:');
+  if(!name) return;
+  showToast('➕ Custom Platform', `${name} integration would be added via API`, 'info');
+}
+
+// ============ CONTENT STUDIO ============
+function updatePreview(){
+  const title = document.getElementById('contentTitle').value;
+  const body = document.getElementById('contentBody').value;
+  const cta = document.getElementById('contentCTA').value;
+  const tags = document.getElementById('contentTags').value;
+  
+  const preview = document.getElementById('previewContent');
+  const charCount = document.getElementById('previewChar');
+  
+  let content = '';
+  if(title) content += `📌 ${title}\n\n`;
+  if(body) content += `${body}\n\n`;
+  if(cta) content += `👉 ${cta}\n\n`;
+  if(tags) content += `${tags}`;
+  
+  preview.textContent = content || 'Start typing to see your content preview here...';
+  charCount.textContent = content.length + ' characters';
+}
+
+function saveAsTemplate(){
+  const title = document.getElementById('contentTitle').value;
+  if(!title){
+    showToast('⚠️ Missing Title', 'Please add a title first', 'warning');
+    return;
+  }
+  showToast('💾 Template Saved', `"${title}" saved to your library`, 'success');
+}
+
+// ============ PUBLISHING ============
+function previewContent(id){
+  showToast('👁️ Preview', `Content #${id} preview would open`, 'info');
+}
+
+function publishContent(id){
+  const selectedPlatforms = Array.from(document.querySelectorAll('#platformSelector input:checked')).map(cb => cb.dataset.platform);
+  
+  if(selectedPlatforms.length === 0){
+    showToast('⚠️ No Platforms', 'Select at least one platform', 'warning');
+    return;
+  }
+  
+  showToast('🚀 Publishing', `Publishing to ${selectedPlatforms.length} platforms...`, 'info', 2000);
+  
+  setTimeout(() => {
+    showToast('✅ Published!', `Content live on ${selectedPlatforms.join(', ')}`, 'success', 5000);
+  }, 2000);
+}
+
+function selectAll(){
+  document.querySelectorAll('#contentQueue input[type="checkbox"]').forEach(cb => cb.checked = true);
+  showToast('✅ All Selected', 'All content selected for publishing', 'info');
+}
+
+function deselectAll(){
+  document.querySelectorAll('#contentQueue input[type="checkbox"]').forEach(cb => cb.checked = false);
+}
+
+function bulkPublish(){
+  showToast('🚀 Bulk Publishing', 'Publishing all selected content...', 'info', 2000);
+  setTimeout(() => {
+    showToast('✅ All Published!', 'All content live across platforms', 'success', 5000);
+  }, 2000);
+}
+
+// ============ INQUIRIES ============
+function respondWhatsApp(name, phone){
+  const cleanPhone = phone.replace(/\D/g, '');
+  const finalPhone = cleanPhone.startsWith('91') ? cleanPhone : '91' + cleanPhone;
+  const message = encodeURIComponent(`Hi ${name}, thank you for your inquiry! This is [Your Name] from Serenity PropTech. I'd love to help you find the perfect property. When would be a good time to connect?`);
+  window.open(`https://wa.me/${finalPhone}?text=${message}`, '_blank');
+  showToast('💬 WhatsApp Opened', `Replying to ${name}`, 'success');
+}
+
+function respondLinkedIn(name){
+  window.open(`https://www.linkedin.com/search/results/all/?keywords=${encodeURIComponent(name)}`, '_blank');
+  showToast('💼 LinkedIn Opened', `Finding ${name} on LinkedIn`, 'info');
+}
+
+function assignAdvisor(name){
+  const advisor = prompt(`Assign advisor for ${name}:`, 'Rajesh Sharma');
+  if(advisor){
+    showToast('👤 Assigned', `${advisor} assigned to ${name}`, 'success');
+  }
+}
+
+function sendPropertyDetails(name){
+  showToast('📄 Details Sent', `Property details sent to ${name}`, 'success');
+}
+
+function scheduleSiteVisit(name){
+  const date = prompt(`Schedule site visit for ${name} (date):`, '2026-12-15');
+  if(date){
+    showToast('📅 Visit Scheduled', `Site visit for ${name} on ${date}`, 'success');
+  }
+}
+
+function arrangeMeeting(name){
+  showToast('🤝 Meeting Arranged', `Meeting request sent to ${name}`, 'success');
+}
+
+function markDone(btn){
+  const item = btn.closest('.inquiry-item');
+  item.style.opacity = '0.5';
+  item.classList.remove('new');
+  showToast('✓ Marked Done', 'Inquiry marked as resolved', 'success');
+}
+
+function filterInquiries(type){
+  showToast('🔍 Filtered', `Showing ${type} inquiries`, 'info');
+}
+
+function refreshInquiries(){
+  showToast('🔄 Refreshing', 'Fetching latest inquiries...', 'info', 1500);
+  setTimeout(() => {
+    showToast('✅ Updated', 'Inquiry feed refreshed', 'success');
+  }, 1500);
+}
+
+// ============ ALERTS ============
+function toggleSwitch(el){
+  el.classList.toggle('active');
+  const isActive = el.classList.contains('active');
+  showToast(isActive ? '✅ Enabled' : '❌ Disabled', `Alert ${isActive ? 'activated' : 'deactivated'}`, isActive ? 'success' : 'info');
+}
+
+// ============ TEMPLATES ============
+function useTemplate(id){
+  showToast('📋 Template Loaded', 'Template content loaded in studio', 'success');
+  switchTab('studio');
+}
+
+function editTemplate(id){
+  showToast('✏️ Edit Mode', 'Template editor opened', 'info');
+}
+
+function createNewTemplate(){
+  const name = prompt('Template name:');
+  if(name){
+    showToast('✅ Created', `New template "${name}" created`, 'success');
+  }
+}
+
+// ============ SCHEDULER ============
+function changeMonth(delta){
+  showToast('📅 Month Changed', 'Calendar updated', 'info');
+}
+
+function scheduleNewPost(){
+  showToast('➕ New Post', 'Scheduler form opened', 'info');
+}
+
+// ============ SCROLL REVEAL ============
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if(entry.isIntersecting) entry.target.classList.add('visible');
+  });
+}, {threshold: 0.1});
+
+document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+// ============ SIMULATE LIVE INQUIRIES ============
+function simulateLiveInquiry(){
+  const platforms = ['💼 LinkedIn', '📘 Facebook', '📺 YouTube', '📷 Instagram', '💬 WhatsApp', '✈️ Telegram'];
+  const names = ['Arjun Mehta', 'Kavita Singh', 'Rahul Joshi', 'Pooja Sharma', 'Vikram Patel', 'Anjali Reddy'];
+  const budgets = ['₹45 Lakh', '₹75 Lakh', '₹1.2 Cr', '₹2.5 Cr', '₹5 Cr+'];
+  
+  const platform = platforms[Math.floor(Math.random() * platforms.length)];
+  const name = names[Math.floor(Math.random() * names.length)];
+  const budget = budgets[Math.floor(Math.random() * budgets.length)];
+  
+  // Update counter
+  const totalEl = document.getElementById('inqTotal');
+  const newEl = document.getElementById('inqNew');
+  if(totalEl) totalEl.textContent = parseInt(totalEl.textContent) + 1;
+  if(newEl) newEl.textContent = parseInt(newEl.textContent) + 1;
+  
+  // Show notification
+  showToast(`📨 New Inquiry from ${platform}`, `${name} • Budget: ${budget}`, 'success', 5000);
+}
+
+// Simulate inquiry every 30-60 seconds
+setInterval(simulateLiveInquiry, 45000);
+
+// ============ INIT ============
+window.addEventListener('load', () => {
+  console.log('🚀 Serenity Multi-Platform Command Center Loaded');
+  console.log('🔗 ' + Object.keys(connectedPlatforms).length + ' platforms connected');
+  console.log('📨 Inquiry command center active');
+  console.log('🔔 Auto-alerts system ready');
+  
+  // Restore connected platforms UI
+  Object.keys(connectedPlatforms).forEach(platform => {
+    const card = document.querySelector(`[data-platform="${platform}"]`);
+    if(card && connectedPlatforms[platform].connected){
+      card.classList.add('connected');
+      const btn = card.querySelector('.platform-btn.connect');
+      if(btn){
+        btn.textContent = '✓ Connected';
+        btn.classList.remove('connect');
+        btn.classList.add('disconnect');
+        btn.onclick = () => disconnectPlatform(platform);
+      }
+    }
+  });
+  
+  setTimeout(() => {
+    showToast('🚀 Welcome', 'Multi-Platform Command Center ready. Connect your first platform!', 'success', 5000);
+  }, 1000);
+  
+  // First simulated inquiry after 10 seconds
+  setTimeout(simulateLiveInquiry, 10000);
+});
+</script>
+
+</body>
+</html>
